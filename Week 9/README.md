@@ -1,6 +1,6 @@
 # Week 9 — API Versioning với Flask
 
-Tài liệu này trình bày ba bài thực hành trong Week 9. Mỗi bài là một demo độc lập, minh họa cách versioning hoặc quản lý vòng đời API khác nhau.
+Tài liệu này trình bày bốn bài thực hành trong Week 9. Mỗi bài là một demo độc lập, minh họa versioning, quản lý vòng đời API hoặc blue-green routing.
 
 ## Image 1 — URI Path Versioning với Flask Blueprint
 
@@ -102,6 +102,16 @@ curl.exe -i http://127.0.0.1:5000/api/v2/users/1
 
 Bài test mô phỏng đồng hồ trước, tại và sau sunset nên không cần chờ ngày hết hạn. Xem practice3_sunset_middleware/README.md để biết chi tiết decorator và lệnh test riêng.
 
+## Practice 4 — Blue-Green Routing với Gateway
+
+Practice 4 nằm tại `practice4_blue_green_gateway/`. Một URL `POST /orders` chọn v1 hoặc v2 theo thứ tự: cohort beta/internal, allow-list account, rồi bucket MD5 theo `V2_PERCENT`. Header `X-Order-Handler` cho biết handler đã xử lý request. Bắt đầu rollout ở 5%, nâng dần lên 100%, theo dõi 30 ngày ổn định rồi mới gỡ handler v1. Chi tiết và lệnh curl nằm trong README riêng của Practice 4.
+
+Chạy từ thư mục Week 9:
+
+```powershell
+.\.venv\Scripts\python.exe -m practice4_blue_green_gateway.app
+```
+
 ## Cài dependency và chạy test
 
 Từ thư mục Week 9:
@@ -123,6 +133,7 @@ Chạy riêng test từng practice:
 .\.venv\Scripts\python.exe -m pytest -q tests
 .\.venv\Scripts\python.exe -m pytest -q practice2_header_versioning\tests
 .\.venv\Scripts\python.exe -m pytest -q practice3_sunset_middleware\tests
+.\.venv\Scripts\python.exe -m pytest -q practice4_blue_green_gateway\tests
 ```
 
 Mỗi ứng dụng dùng port 5000; hãy dừng ứng dụng hiện tại trước khi chạy practice khác.
