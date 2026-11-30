@@ -1,0 +1,51 @@
+name: Week 10 Flask image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Week 10/**'
+      - '.github/workflows/week10-flask-image.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set lowercase image name
+        id: image
+        shell: bash
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Build Docker image with git SHA tag
+        run: docker build -t "${{ steps.image.outputs.name }}:${GITHUB_SHA}" "Week 10"
+
+      - name: Check the running API
+        run: |
+          docker run -d --name week10-api -p 127.0.0.1:8000:8000 "${{ steps.image.outputs.name }}:${GITHUB_SHA}"
+          trap 'docker rm -f week10-api >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs week10-api
+          exit 1
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push image
+        run: docker push "${{ steps.image.outputs.name }}:${GITHUB_SHA}"
