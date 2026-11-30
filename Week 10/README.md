@@ -33,3 +33,7 @@ Workflow nằm ở [`.github/workflows/week10-flask-image.yml`](../.github/workf
 4. Push image với tag bằng **toàn bộ git SHA** của commit chạy workflow.
 
 Tên image có dạng `ghcr.io/<owner>/<repo>:<git-sha>` (owner và repo được đổi thành chữ thường theo quy tắc Docker). Workflow chỉ dùng `GITHUB_TOKEN` do GitHub cấp, không cần thêm secret riêng.
+
+## Bài 2
+
+Xem [API auth + CRUD với bốn lớp bảo vệ](Bai%202/README.md).
