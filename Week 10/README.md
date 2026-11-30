@@ -37,3 +37,7 @@ Tên image có dạng `ghcr.io/<owner>/<repo>:<git-sha>` (owner và repo đượ
 ## Bài 2
 
 Xem [API auth + CRUD với bốn lớp bảo vệ](Bai%202/README.md).
+
+## Bài 3
+
+Xem [Flask metrics, Prometheus và dashboard Grafana RED](Bai%203/README.md).
